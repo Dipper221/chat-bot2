@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умный Чат-бот</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="chat-container">
+        <header class="chat-header">
+            <div class="header-status"></div> <!-- Зеленая точка онлайн -->
+            <h1>Чат-бот</h1>
+            <span class="subtitle">онлайн</span>
+        </header>
+
+        <div class="chat-window" id="chatWindow">
+            <!-- Приветственное сообщение сразу при загрузке -->
+            <!-- Генерируется через JS -->
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="Напишите сообщение..." autocomplete="off">
+            <button id="sendBtn" disabled>
+                <img src="paper-plane.svg" alt="Send">
+                <span class="btn-text"></span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

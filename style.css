@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 100%); /* Градиентный фон страницы */
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden; /* Чтобы не скроллилась сама страница */
+}
+
+/* --- Контейнер чата --- */
+.chat-container {
+    width: 100%;
+    max-width: 700px;
+    height: 100%;
+    background-color: #2c2c2c;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    position: relative;
+}
+
+/* --- Шапка с эффектом стекла --- */
+.chat-header {
+    padding: 15px 20px;
+    text-align: center;
+    color: white;
+    /* Glassmorphism эффект */
+    background: rgba(44, 44, 44, 0.85);
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    z-index: 100;
+    position: absolute; /* Фиксируем сверху */
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-header h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: #4cd137; /* Зеленый "онлайн" */
+    margin-top: 2px;
+}
+
+/* --- Окно сообщений --- */
+.chat-window {
+    flex: 1;
+    overflow-y: auto;
+    padding: 90px 20px 20px 20px; /* Отступ сверху под шапку */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    scroll-behavior: smooth;
+    /* Фоновый узор (паттерн) для красоты */
+    background-image: radial-gradient(#3a3a3a 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Кастомный скроллбар (тонкий) */
+.chat-window::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-window::-webkit-scrollbar-track {
+    background: #2c2c2c;
+}
+.chat-window::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px;
+}
+
+/* --- Сообщения --- */
+.message {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 5px;
+    opacity: 0;
+    /* Анимация вылета сообщения */
+    animation: slideInUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.message.bot { flex-direction: row; }
+.message.user { flex-direction: row-reverse; }
+
+/* Аватарки */
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border: 2px solid transparent;
+    transition: transform 0.2s;
+}
+
+/* Эффект пульсации аватара бота, когда он печатает */
+.message.bot.typing .avatar {
+    animation: pulse 1.5s infinite;
+    border-color: #f3c347;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(243, 195, 71, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(243, 195, 71, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(243, 195, 71, 0); }
+}
+
+.message.bot .avatar { margin-right: 12px; }
+.message.user .avatar { margin-left: 12px; }
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Пузыри (Баблы) */
+.bubble-container {
+    max-width: 75%;
+    display: flex;
+    flex-direction: column;
+}
+
+.bubble {
+    padding: 14px 18px;
+    border-radius: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.message.bot .bubble {
+    background-color: #3d3d3d; /* Темно-серый для бота */
+    color: #fff;
+    border-top-left-radius: 4px;
+}
+
+.message.user .bubble {
+    background: linear-gradient(135deg, #f3c347, #ff9f43); /* Градиент для юзера */
+    color: #2c2c2c;
+    font-weight: 500;
+    border-top-right-radius: 4px;
+}
+
+/* Время отправки */
+.time {
+    font-size: 10px;
+    margin-top: 4px;
+    opacity: 0.6;
+    color: #ccc;
+    font-weight: bold;
+}
+.message.user .time { text-align: right; }
+.message.bot .time { text-align: left; }
+
+
+/* --- Область ввода --- */
+.input-area {
+    padding: 15px 20px;
+    background-color: #2c2c2c;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #3a3a3a;
+}
+
+#messageInput {
+    flex: 1;
+    height: 50px;
+    border-radius: 25px;
+    border: 2px solid #3a3a3a;
+    padding: 0 25px;
+    font-size: 16px;
+    background-color: #252525;
+    color: white;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#messageInput::placeholder { color: #666; }
+
+#messageInput:focus {
+    border-color: #f3c347;
+    background-color: #2a2a2a;
+    box-shadow: 0 0 10px rgba(243, 195, 71, 0.1);
+}
+
+/* Кнопка отправки */
+#sendBtn {
+    height: 50px;
+    width: 50px; /* Круглая кнопка */
+    border-radius: 50%;
+    border: none;
+    background-color: #3a3a3a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#sendBtn img {
+    width: 22px;
+    height: 22px;
+    opacity: 0.4;
+    transition: 0.3s;
+    transform: translateX(-2px) translateY(2px); /* Центровка самолетика */
+}
+
+/* Активное состояние кнопки */
+#sendBtn.active {
+    background-color: #f3c347;
+    cursor: pointer;
+    transform: scale(1.05); /* Легкое увеличение */
+    box-shadow: 0 0 15px rgba(243, 195, 71, 0.3);
+}
+
+#sendBtn.active:hover {
+    transform: scale(1.15);
+}
+
+#sendBtn.active:active {
+    transform: scale(0.95); /* Нажатие */
+}
+
+#sendBtn.active img {
+    opacity: 1;
+    filter: brightness(0);
+}
+
+/* Анимация троеточия */
+.typing-indicator {
+    display: flex;
+    gap: 5px;
+    padding: 5px 5px;
+}
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #bbb;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
